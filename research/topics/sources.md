@@ -57,6 +57,10 @@
   - 반영한 내용: v4.2 가치표 위 예산 확장의 20K쌍 확인, 가속 엔진의 메모리 제약
 - **V4:** VELA v5 연구 패키지(2026-11-21)와 독립 확인 기록(2026-11-22)
   - 반영한 내용: 잔차의 구조와 학습 절차, 원 연구의 평가, 20K쌍 독립 확인, 판단 비용과 메모리
+- **V5:** 허브 `MODELS_BENCHMARKS.md`의 v5 leaf 보정·두 번째 잔차·국소 여지 절과 원 연구 `vela_v5next_20261123/REPORT_KO.md`, `notes/PLAN.md`, 두 번 바꾸기 진단 `k2diag_20261215/` (2026-11-23 ~ 12-15, 미배포)
+  - 반영한 내용: v5 접전 결정의 개선 몫과 큰 실수 감사, 카드 종류 단위 계획, 두 접전의 상호작용, leaf 보정과 두 번째 잔차의 결과
+- **V6:** 허브의 시험용 신경망 가치 계열 요약과 원 결과 CSV(봉인 비교·탐색 방식 비교를 CSV에서 다시 계산), 허브 `search_budget/V5_BFE_20261218.md`와 원 연구 `vela_bfe_20261218/` (미배포)
+  - 반영한 내용: 시험용 가치의 VELA v5 대비 봉인 평가, 같은 가치 위 탐색 방식 비교, VELA v5 가치에 붙인 best-first 탐색, 출력 정밀도의 영향
 - **C1:** `CONTRACTS.md`, `SOURCES.md`와 허브 안내
   - 반영한 내용: 상태·난수·평가 조건과 출처 정정
 
@@ -76,8 +80,8 @@ TT의 제한된 생성 실험은 `TT_GLOBAL_PREFLIGHT_20260930.md`, 정확한 �
   - 반영한 내용: 정확히 푼 종반 상태에서 π₂₀·M₂₀의 regret, 손패 수별 행동가치 상대 오차, 회수 가능 점수의 하한
 - **L6:** `SCALE_VI_PLAN.md`의 FP32 확인 평가·예측기 절, `scripts/svi_eval.py`, `scripts/score_ref.py`, `scripts/score_predictor.py`, `results/score_m40/`
   - 반영한 내용: LYRA v2의 FP32 확인 평가, 예상 최종 점수 예측기의 라벨·초기 상태 보정·정확도
-- **L7:** `SCALE_VI_PLAN.md`의 L군·L-EXT·L-EXT2·S2·수평선 점검·SCV·완화 게임 사전 검사 절, `results/svi/`, `results/lext_verdict.json`, `results/lext2_verdict.json`, `results/relaxed_pretest_*.json`
-  - 반영한 내용: 규모의 한계, 행동 간 값 차이가 정체의 위치라는 근거
+- **L7:** `SCALE_VI_PLAN.md`의 L군·L-EXT·L-EXT2·M-EXT60·S2·수평선 점검·SCV·완화 게임 사전 검사 절, `results/svi/`, `results/lext_verdict.json`, `results/lext2_verdict.json`, `results/mext60_verdict.json`, `results/relaxed_pretest_*.json`
+  - 반영한 내용: 규모의 한계, 같은 처방 반복의 60회 연장, 행동 간 값 차이가 정체의 위치라는 근거
 - **L8:** `SCALE_VI_PLAN.md`의 DLOOP·SRCH0–2·FIT·FOCUS 절, `scripts/s2f_m40_eval.py`, `scripts/srch2_eval.py`, `scripts/fit_test.py`, `scripts/focus_train.py`, `results/focus_dev.json`
   - 반영한 내용: M₄₀의 탐색 여지, 탐색 이득을 1-step 가치망으로 옮기는 시도와 그 한계
 - **L9:** `SCALE_VI_PLAN.md`의 간섭 진단·ALLOC 절, `scripts/interf_obs.py`, `scripts/interf_insample.py`, `scripts/alloc_profile.py`

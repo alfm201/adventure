@@ -72,7 +72,7 @@ v4.3 keeps the v4.2 value model and splits decision-time computation into search
 
 ### 5. VELA v5: a residual that sees the actual remaining deck
 
-v5 keeps the v4.2 value table and adds a small residual that takes the actual remaining deck as input. The residual is a 20-component inner product between a board-and-time vector and a hand-and-deck vector, trained on complete games as the difference between the policy's value and the Hinge value. The search rule is the same as in v4.3; the engine was rewritten with float32 SIMD and the search strength is fixed at one setting. On the 20K seed pairs used to confirm the v4.3 budget extensions, v5 scored +0.71 over the v4.3 Max level (CI [+0.30, +1.13]), and the native mean decision time fell from 415 ms to 8 ms. Turning the residual off in the same engine costs 1.6 points, and so does removing only its deck inputs. The [report](vela-v5/report-ko.md) describes the value function, the two ways to ship the residual, and the variants that were not adopted.
+v5 keeps the v4.2 value table and adds a small residual that takes the actual remaining deck as input. The residual is a 20-component inner product between a board-and-time vector and a hand-and-deck vector, trained on complete games as the difference between the policy's value and the Hinge value. The search rule is the same as in v4.3; the engine was rewritten with float32 SIMD and the search strength is fixed at one setting. On the 20K seed pairs used to confirm the v4.3 budget extensions, v5 scored +0.71 over the v4.3 Max level (CI [+0.30, +1.13]), and the native mean decision time fell from 415 ms to 8 ms. Turning the residual off in the same engine costs 1.6 points, and so does removing only its deck inputs. The [report](vela-v5/report-ko.md) describes the value function, the two ways to ship the residual, and the variants that were not adopted. Later diagnostics estimated that correcting only the decisions v5 itself rates as close would gain about 0.65 points per game; the leaf calibrations and the alternative search structure tested so far did not recover it.
 
 ### 6. LYRA v1: learn a value representation
 
@@ -84,7 +84,7 @@ LYRA v2 uses the same 1-step policy with the 15.4M value network **M₄₀**. In
 
 ### 8. LYRA's open problem: the gap between training and policy improvement
 
-Training after LYRA v2 has not raised the game score further. The following were observed; which factor drives them has not yet been isolated.
+No new training recipe after LYRA v2 has raised the game score. Continuing the same recipe from 40 to 60 rounds gave +0.21 points, but the gain was small for the cost of replacing the deployed model, so that model was held back. The following were observed; which factor drives them has not yet been isolated.
 - Error against the teacher falls sharply on trained states but barely on new states, and retraining also changes choices that were already right.
 - More training updates or more independent games did not close this gap, and training that corrects only close decisions was still worse than M₄₀ on new games.
 - Lowering teacher-referenced error or level bias did not raise the score.
