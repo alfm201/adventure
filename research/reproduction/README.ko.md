@@ -64,9 +64,11 @@ python research/lyra-v1/training/run.py
 python research/lyra-v1/training/run.py --execute --teacher "D:/models/hinge_k256_e1.bin"
 ```
 
-데이터와 중간 가중치는 `training/data/`, `training/runs/`, 최종 가중치는 `training/runs/v20_value/model.pt`에 생성됩니다. 포함된 고정 `model.pt`는 학습 과정에서 읽거나 덮어쓰지 않습니다. 결과·캐시·중간 체크포인트는 같은 폴더의 임시 파일에 저장한 뒤 교체합니다. 재실행 시 NPZ·PyTorch 파일의 무결성과 teacher/DAgger 기록 크기를 확인해 완료된 단계만 건너뛰며, 유효한 `ckpt.pt`가 있을 때만 학습을 재개합니다. 손상된 데이터·캐시는 다시 만들고 손상된 체크포인트는 사용하지 않습니다. 학습을 일시 정지하려면 해당 `training/runs/<단계>/PAUSE` 파일을 만들면 됩니다. 데이터 생성 중 중단된 teacher/DAgger/V₀ 단계는 다시 생성하며, 가치 반복 정답은 저장 지점에서 재개합니다.
+- **저장 위치:** 데이터는 `training/data/`, 중간 가중치는 `training/runs/`, 최종 가중치는 `training/runs/v20_value/model.pt`에 생성됩니다. 저장소에 포함된 고정 `model.pt`는 읽거나 덮어쓰지 않습니다.
+- **재실행:** 파일의 무결성과 기록 크기를 확인해 완료된 단계를 건너뜁니다. 손상된 데이터와 캐시는 다시 만들고, 학습은 유효한 `ckpt.pt`가 있을 때만 재개합니다.
+- **일시 정지:** `training/runs/<단계>/PAUSE` 파일을 만들면 학습이 멈춥니다. 중단된 teacher/DAgger/V₀ 자료 생성은 처음부터 다시 하고, 가치 반복 정답은 저장 지점에서 재개합니다.
 
-학습 중 validation과 진행 로그는 유지하지만, 별도 성능 평가·후보 탐색·봉인 평가 실행기와 기존 실험 산출물은 포함하지 않습니다. 원본 연구의 V₂₀까지 선택된 학습 경로를 고정해 실행하며, 과거 평가에 따른 중단·재개 의사결정은 다시 수행하지 않습니다.
+검증 지표와 진행 로그는 남기지만, 성능 평가·후보 탐색·봉인 평가의 실행기와 기존 실험 결과는 포함하지 않습니다. 원본 연구에서 선택된 경로를 V₂₀까지 그대로 실행하며, 당시의 중단·재개 판단은 다시 하지 않습니다.
 
 ### 브라우저용 모델 변환
 
@@ -117,15 +119,15 @@ python scripts/vela/delivery.py
 
 ### 실행 파일과 예측기
 
-- **빌드:** `python scripts/vela/build.py`로 `vela-v5.mjs`와 `vela-v5.wasm`을 만듭니다. 준비 사항과 빌드 옵션은 [실행 소스 안내](../../src/policies/vela/native/README.md)를 따릅니다.
-- **점수 예측기:** `public/models/vela-v5/predictor.json`은 별도로 학습한 모델입니다. 학습 방법과 정확도는 보고서 7절에 있고, 학습 자료와 코드는 이 패키지에 포함하지 않습니다.
+- **빌드:** `python scripts/vela/build.py`로 `vela-v5.mjs`와 `vela-v5.wasm`을 만듭니다. 준비 사항과 빌드 옵션은 [실행 소스 안내](../../src/policies/vela/native/README.md)를 따릅니다. 지금의 소스는 같은 모델 파일을 쓰는 [v5.1](../vela-v5.1/report-ko.md)을 빌드합니다. v5의 실행 파일은 [v5 배포 커밋](https://github.com/alfm201/adventure/tree/9e3df04)에서 빌드합니다.
+- **점수 예측기:** `public/models/vela-v5/predictor.json`은 별도로 학습한 모델입니다. 학습 방법과 정확도는 보고서 7절에 있고, 학습 자료와 코드는 이 패키지에 포함하지 않습니다. v5.1은 시작 상태의 값만 바꿔 씁니다.
 
 ## VELA v4.3 — VELA v4.2 Hinge와 판단 시점 탐색
 
 [VELA v4.3 보고서](../vela-v4.3/report-ko.md)의 판단 시점 탐색은 새 모델을 만들지 않습니다. 가치 모델은 아래 VELA v4.2 절의 `hinge_k256_e1.bin`(배포 파일 `model.bin.gz`)을 그대로 씁니다.
 
 - **탐색:** `src/policies/vela/native/dabe.hpp`에 있습니다. 탐색 강도별 노드 예산은 빠름 0, 보통 2,400, 높음 47,400, 최고 383,400입니다.
-- **실행 파일:** `src/policies/vela/vela.mjs`와 `vela.wasm`이 v4.3의 실행 파일입니다. 지금의 `scripts/vela/build.py`는 v5를 빌드합니다.
+- **실행 파일:** `src/policies/vela/vela.mjs`와 `vela.wasm`이 v4.3의 실행 파일입니다. 지금의 `scripts/vela/build.py`는 v5.1을 빌드합니다.
 - **점수 예측기:** 탐색 강도별 최종 점수 예측기는 별도로 학습한 모델이며, 예측기 학습 자료는 이 패키지에 포함하지 않습니다.
 
 ## VELA v4.2 — COMPACT100 Hinge

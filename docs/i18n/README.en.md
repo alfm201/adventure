@@ -8,9 +8,9 @@ Assist mode offers **voice guidance** in Korean, English, Japanese and Chinese, 
 
 ## Choose a model
 
-- **LYRA · v2:** Neural network with 1-step search on CPU or GPU
-- **VELA · v5:** Evaluates future states on CPU, searching deeper in close decisions
-- **X36 · G3:** Compares actions through repeated simulations on CPU or GPU
+- **LYRA · v2:** Evaluates actions with a neural network and 1-step search on CPU or GPU. Automatic device selection tries the GPU first and falls back to CPU.
+- **VELA · v5.1:** Evaluates future states on CPU and searches deeper in close decisions. It uses the same value model as v5 with an improved search.
+- **X36 · G3:** Compares actions through repeated simulations on CPU or GPU.
 
 <table>
 <thead>
@@ -18,30 +18,18 @@ Assist mode offers **voice guidance** in Korean, English, Japanese and Chinese, 
 </thead>
 <tbody>
 <tr><td nowrap><b>LYRA · v2</b></td><td nowrap align="right">About 1,880.1</td><td nowrap>Adjusted mean</td></tr>
-<tr><td nowrap><b>VELA · v5</b></td><td nowrap align="right">About 1,880.7</td><td nowrap>Adjusted mean</td></tr>
+<tr><td nowrap><b>LYRA · v2</b> Deep search</td><td nowrap align="right">About 1,881.0</td><td nowrap>Adjusted mean</td></tr>
+<tr><td nowrap><b>VELA · v5.1</b></td><td nowrap align="right">About 1,881.0</td><td nowrap>Adjusted mean</td></tr>
 <tr><td nowrap><b>X36 · G3</b></td><td nowrap align="right">About 1,860.0</td><td nowrap>Raw mean</td></tr>
 </tbody>
 </table>
 
-**Results by search**
-
-<table>
-<thead>
-<tr><th nowrap>Model</th><th nowrap>Search</th><th nowrap align="right">Average score</th><th nowrap>Decision time</th></tr>
-</thead>
-<tbody>
-<tr><td nowrap rowspan="2"><b>LYRA · v2</b></td><td nowrap>Default search</td><td nowrap align="right">About 1,880.1</td><td nowrap>Mostly instant</td></tr>
-<tr><td nowrap>Deep search</td><td nowrap align="right">About 1,881.0</td><td nowrap>Several seconds or more</td></tr>
-</tbody>
-</table>
-
-These scores are reference figures from different evaluations. Adjusted means use a martingale control variate (Martingale CV) based on each model to reduce luck-driven error in the estimated average. All scores by search are adjusted means. LYRA defaults to Default search, and the model table shows the default. Deeper search takes longer per decision, and computation time also depends on your device and the game state. VELA v5 has a single search setting and uses the same computation budget for every decision.
-
-VELA is selected by default. LYRA is a research model that can run on CPU or GPU. With device selection set to Automatic, it uses an available GPU first and falls back to CPU if initialization or inference fails.
-
-VELA loads a model package of about **70 MB** on first use; LYRA loads about **68 MB**. After loading, VELA builds its search tables; about 1.5 GB of free memory is recommended. On the hosted site, you can allow the app to save the model in your browser for future visits. VELA removes incompatible older models after checking current metadata; LYRA clears its previous package after the new one has been verified and saved. When running locally, it reads the project's model files without saving an extra browser copy. LYRA uses the same package for both CPU and GPU.
-
-Action values help you compare the available choices. The expected final score estimates your result if you keep following the selected model's recommendations. VELA v5 and LYRA v2 each use a score predictor trained for their own policy. Once the game ends, the actual score is displayed. You can also cancel model selection and use the app without recommendations.
+- **Average scores:** Reference figures from different evaluations. Adjusted means use a martingale control variate (Martingale CV) to reduce error caused by dice and card luck.
+- **Deep search:** An option for LYRA that can take several seconds or more per decision. The other scores use default settings.
+- **First use:** The model file is about **70 MB** for VELA and **68 MB** for LYRA. On the hosted site, you can let your browser save it for later visits.
+- **Recommended free memory:** About 1.5 GB for VELA, 1 GB for LYRA on CPU, and 2 GB of RAM plus 500 MB of VRAM for LYRA on GPU. LYRA figures are for Medium usage; Deep search or High usage may need more.
+- **Expected final score:** A prediction of your result if you follow the selected model's recommendations to the end.
+- **Without recommendations:** Cancel model selection to use the app on its own.
 
 ## Run on your PC
 
@@ -49,7 +37,7 @@ With **Node.js 22 or later**, no package installation or build is required.
 
 1. Download and extract the project.
 2. Download your chosen model from **GitHub Releases** and place it at the following path **without extracting it**. Skip this step if you only use X36 · G3.
-   - **[VELA v5](https://github.com/alfm201/adventure/releases/tag/vela-v5):** `vela-v5.bin.gz` → `public/models/vela-v5/vela-v5.bin.gz`
+   - **[VELA v5.1](https://github.com/alfm201/adventure/releases/tag/vela-v5):** `vela-v5.bin.gz` → `public/models/vela-v5/vela-v5.bin.gz`
    - **[LYRA v2](https://github.com/alfm201/adventure/releases/tag/lyra-v2):** `lyra-v2.bin.gz` → `public/models/lyra-v2/lyra-v2.bin.gz`
 3. Open a terminal in the project folder and run:
 
@@ -65,9 +53,9 @@ You can also use `npm start`. Keep the terminal open while using the app; press 
 
 Our VELA and LYRA models may be freely used in other services. See [Licensing and permissions](../../LICENSING.md) for terms covering third-party components included in the packages.
 
-Model files remain available on [GitHub Releases](https://github.com/alfm201/adventure/releases). To download from Cloudflare, send a `GET` request to `https://adventure.alfm201.workers.dev` using one of these paths:
+Model files are available from [GitHub Releases](https://github.com/alfm201/adventure/releases) and Cloudflare. For Cloudflare, send a `GET` request to one of these addresses:
 
-- **VELA v5:** [/models/vela-v5/vela-v5.bin.gz](https://adventure.alfm201.workers.dev/models/vela-v5/vela-v5.bin.gz)
+- **VELA v5.1:** [/models/vela-v5/vela-v5.bin.gz](https://adventure.alfm201.workers.dev/models/vela-v5/vela-v5.bin.gz)
 - **LYRA v2:** [/models/lyra-v2/lyra-v2.bin.gz](https://adventure.alfm201.workers.dev/models/lyra-v2/lyra-v2.bin.gz)
 
 The LYRA package includes third-party runtime notices in `LICENSES.txt`. Keep this file when redistributing the package.
@@ -76,17 +64,17 @@ If a single service generates several thousand or more model download requests p
 
 ## Help
 
-Your browser automatically caches the images. Updates to the page code reuse cached images; if an image changes, only that file is downloaded again. Clearing site data also clears the cached images. If you edit the images, see the [image cache guide](../../src/content/IMAGE_CACHE.md) (Korean) for instructions on generating and checking the hash list.
-
 Open **Help** in the app for controls and keyboard shortcuts. If something goes wrong, choose **Save diagnostics → Save file** at the bottom of Help, then share the file along with a description of the problem. Diagnostic files are not sent automatically.
+
+Your browser caches the images automatically and downloads only the ones that change in an update. If you edit the images, see the [image cache guide](../../src/content/IMAGE_CACHE.md) (Korean).
 
 ## Model research and builds
 
-The [research overview](../../research/README.md) traces X36 → VELA → LYRA, with the main transitions and evaluation results. [Environment and computational cost](../../research/topics/environment.md) covers the finite-resource MDP formulation, state space, search branching and Oracle experiments (in Korean).
-
-Start with the [reproduction guide](../../research/reproduction/README.md) for model generation, training and conversion. The [LYRA v2 section](../../research/reproduction/README.md#lyra-v2--m₄₀-neural-value-model) covers M₄₀ training and conversion to the browser's FP32 model format. The app uses M₄₀ with 1-step expectimax.
-
-For VELA v5 residual training and model packaging, see the [VELA v5 section](../../research/reproduction/README.md#vela-v5--deck-conditioned-residual-with-a-fixed-search-budget) and the [VELA v5 report](../../research/vela-v5/report-ko.md). For VELA v4.2 FULL100 generation, Hinge training and a summary of the results, see the [VELA v4.2 section](../../research/reproduction/README.md#vela-v42--compact100-hinge) and its linked report. WASM build instructions are in the [build guide](../../src/policies/vela/native/README.md). The original FULL100 table is not required to run the app. The model-specific and WASM build guides are in Korean.
+- **[Research overview](../../research/README.md):** The path from X36 to VELA and LYRA, with evaluation results
+- **[Reproduction guide](../../research/reproduction/README.md):** Model generation, training and conversion
+- **[Environment and computational cost](../../research/topics/environment.md) (Korean):** The game as a finite-resource MDP, its state space, search branching and Oracle experiments
+- **Reports (Korean):** VELA [v5.1](../../research/vela-v5.1/report-ko.md) · [v5](../../research/vela-v5/report-ko.md) · [v4.3](../../research/vela-v4.3/report-ko.md) · [v4.2](../../research/vela-v4.2/report-ko.md); LYRA [v2](../../research/lyra-v2/report-ko.md) · [v1](../../research/lyra-v1/report-ko.md)
+- **[Build guide](../../src/policies/vela/native/README.md) (Korean):** Building the VELA WASM runtime
 
 [AI play strategy analysis (PDF)](../reports/Adventure_AI_Play_Strategy_Analysis_en.pdf): A report that answers "Why did the AI recommend this move?" with a post-hoc analysis of real game records, and measures how far those recommendations can be trusted.
 

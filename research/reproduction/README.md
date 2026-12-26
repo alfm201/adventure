@@ -64,7 +64,9 @@ To train, pass the actual teacher path and `--execute`. Stage settings are in th
 python research/lyra-v1/training/run.py --execute --teacher "D:/models/hinge_k256_e1.bin"
 ```
 
-Data and intermediate weights go to `training/data/` and `training/runs/`; the final weights are `training/runs/v20_value/model.pt`. The included fixed `model.pt` is never read or overwritten by training. Results, caches and intermediate checkpoints are written to temporary files and then replaced. On rerun, completed stages are skipped after checking NPZ/PyTorch integrity and teacher/DAgger record sizes, and training resumes only from a valid `ckpt.pt`. Damaged data or caches are regenerated; damaged checkpoints are not used. Create `training/runs/<stage>/PAUSE` to pause training. Interrupted teacher/DAgger/V₀ generation restarts; value-iteration targets resume from their save point.
+- **Output:** Data goes to `training/data/`, intermediate weights to `training/runs/`, and the final weights to `training/runs/v20_value/model.pt`. The included fixed `model.pt` is never read or overwritten.
+- **Rerunning:** Completed stages are skipped after checking file integrity and record sizes. Damaged data and caches are regenerated, and training resumes only from a valid `ckpt.pt`.
+- **Pausing:** Create `training/runs/<stage>/PAUSE` to pause training. Interrupted teacher/DAgger/V₀ generation restarts from the beginning; value-iteration targets resume from their save point.
 
 Validation and progress logs are kept, but separate evaluation, candidate search and sealed-evaluation runners and the original experiment outputs are not included. The script runs the selected path to V₂₀ and does not repeat the original stop/continue decisions.
 
@@ -117,15 +119,15 @@ python scripts/vela/delivery.py
 
 ### Runtime and predictor
 
-- **Build:** `python scripts/vela/build.py` builds `vela-v5.mjs` and `vela-v5.wasm`. Requirements and build flags are in the [runtime source notes](../../src/policies/vela/native/README.md).
-- **Score predictor:** `public/models/vela-v5/predictor.json` is a separately trained model. Its method and accuracy are in section 7 of the report; its training data and code are not in this package.
+- **Build:** `python scripts/vela/build.py` builds `vela-v5.mjs` and `vela-v5.wasm`. Requirements and build flags are in the [runtime source notes](../../src/policies/vela/native/README.md). The current source builds [v5.1](../vela-v5.1/report-ko.md), which uses the same model file; build the v5 runtime from the [v5 release commit](https://github.com/alfm201/adventure/tree/9e3df04).
+- **Score predictor:** `public/models/vela-v5/predictor.json` is a separately trained model. Its method and accuracy are in section 7 of the report; its training data and code are not in this package. v5.1 changes only the start-state value.
 
 ## VELA v4.3 — VELA v4.2 Hinge with decision-time search
 
 The decision-time search in the [VELA v4.3 report](../vela-v4.3/report-ko.md) creates no new model. The value model is the VELA v4.2 `hinge_k256_e1.bin` (released as `model.bin.gz`) from the section below.
 
 - **Search:** `src/policies/vela/native/dabe.hpp`. The node budgets of the search strengths are Fast 0, Normal 2,400, High 47,400 and Max 383,400.
-- **Runtime:** `src/policies/vela/vela.mjs` and `vela.wasm` are the v4.3 runtime. The current `scripts/vela/build.py` builds v5.
+- **Runtime:** `src/policies/vela/vela.mjs` and `vela.wasm` are the v4.3 runtime. The current `scripts/vela/build.py` builds v5.1.
 - **Score predictors:** The per-strength final-score predictors are separately trained models; their training data is not in this package.
 
 ## VELA v4.2 — COMPACT100 Hinge

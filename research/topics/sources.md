@@ -14,6 +14,7 @@
 - [VELA v4.2 보고서](../vela-v4.2/report-ko.md): FULL100·Hinge·고정 평가와 모델 식별
 - [VELA v4.3 보고서](../vela-v4.3/report-ko.md): v4.2 가치표 위의 판단 시점 탐색 강도, 20K쌍 평가, 채택하지 않은 변형
 - [VELA v5 보고서](../vela-v5/report-ko.md): 덱 조건부 잔차의 가치 함수와 학습, 새 실행 엔진, 20K쌍 평가, 잔차를 싣는 두 가지 방식
+- [VELA v5.1 보고서](../vela-v5.1/report-ko.md): 조기 종료와 접전 재비교, 잔차 계산의 가속, 70K쌍 평가, 채택하지 않은 변형
 - [LYRA v1 보고서](../lyra-v1/report-ko.md): Hinge에서 V₂₀까지의 학습 경로
 - [LYRA v2 보고서](../lyra-v2/report-ko.md): V₀부터 고정 처방으로 반복한 M₄₀, 봉인·FP32 평가, 예측기
 - [전체 재현 가이드](../reproduction/README.ko.md): 생성·학습·변환 명령
@@ -43,34 +44,34 @@
 
 초기 휴리스틱은 [보존 코드](../../old/v1/js/board.js)와 [함수 분리 이력](https://github.com/alfm201/adventure/commit/a399496430eb41d012692537dc0c1ac4cb13eed4)으로 확인했습니다. `chooseActionFast()`는 기존 `chooseAction()`을 분리하며 임계값도 조정한 구현입니다.
 
-과거 보고서의 배포·실행 상태는 당시 기록입니다. 미완료 평가는 미완료로, 출처가 확인되지 않은 결과는 미확인으로 다뤘습니다. 후속 정정이 있는 결과에는 정정된 조건을 적용했습니다.
+과거 보고서의 배포·실행 상태는 당시 기록이며, 나중에 정정된 결과는 정정된 값을 옮겼습니다.
 
-## VELA와 공통 허브
-
-공통 연구 허브는 여러 연구의 정의·평가 조건과 결과 요약을 모은 자료입니다. 이 문서에서는 다음 내용을 참조했습니다.
+## VELA
 
 - **V1:** 저장소의 VELA 버전별 보고서·README
   - 반영한 내용: 모델별 전환과 대표 평가
-- **V2:** `MODELS_BENCHMARKS.md`, 덱 DP·FULL 압축·TT·정확 계산 연구 요약
-  - 반영한 내용: 압축과 추가 탐색의 성과, 실제 덱 표현과 정확성의 한계
-- **V3:** 허브의 VELA 탐색 확장 요약 (2026-11-02, 미배포)
+- **V2:** 덱 DP·FULL 압축·TT·정확 계산 연구 기록, v4.2의 덱 정보 비교(2026-10-10)
+  - 반영한 내용: 압축과 추가 탐색의 성과, 실제 덱 표현과 정확성의 한계, 탐색과 가치표의 덱 반영 범위에 따른 점수 차이
+- **V3:** VELA 탐색 확장 연구 (2026-11-02)
   - 반영한 내용: v4.2 가치표 위 예산 확장의 20K쌍 확인, 가속 엔진의 메모리 제약
-- **V4:** VELA v5 연구 패키지(2026-11-21)와 독립 확인 기록(2026-11-22)
+- **V4:** VELA v5 연구(2026-11-21)와 독립 확인 기록(2026-11-22)
   - 반영한 내용: 잔차의 구조와 학습 절차, 원 연구의 평가, 20K쌍 독립 확인, 판단 비용과 메모리
-- **V5:** 허브 `MODELS_BENCHMARKS.md`의 v5 leaf 보정·두 번째 잔차·국소 여지 절과 원 연구 `vela_v5next_20261123/REPORT_KO.md`, `notes/PLAN.md`, 두 번 바꾸기 진단 `k2diag_20261215/` (2026-11-23 ~ 12-15, 미배포)
+- **V5:** v5의 leaf 보정·두 번째 잔차·접전 결정 연구 (2026-11-23 ~ 12-15)
   - 반영한 내용: v5 접전 결정의 개선 몫과 큰 실수 감사, 카드 종류 단위 계획, 두 접전의 상호작용, leaf 보정과 두 번째 잔차의 결과
-- **V6:** 허브의 시험용 신경망 가치 계열 요약과 원 결과 CSV(봉인 비교·탐색 방식 비교를 CSV에서 다시 계산), 허브 `search_budget/V5_BFE_20261218.md`와 원 연구 `vela_bfe_20261218/` (미배포)
+- **V6:** 시험용 신경망 가치와 best-first 탐색 연구 (2026-12-18). 봉인 비교와 탐색 방식 비교는 원 결과에서 다시 계산
   - 반영한 내용: 시험용 가치의 VELA v5 대비 봉인 평가, 같은 가치 위 탐색 방식 비교, VELA v5 가치에 붙인 best-first 탐색, 출력 정밀도의 영향
-- **C1:** `CONTRACTS.md`, `SOURCES.md`와 허브 안내
-  - 반영한 내용: 상태·난수·평가 조건과 출처 정정
+- **V7:** 접전 재비교와 v5.1 구현 확인 연구 (2026-12-21 ~ 12-26). 70K판 집계는 판별 원자료에서 다시 계산
+  - 반영한 내용: 조기 종료와 접전 재비교의 규칙과 평가, 경로 수와 판정 계수의 변형, 덱 부분표, 판단 시간, 예측기 확인
+- **V8:** 종반의 연속 변경 연구 (2026-12-20). 사례의 값은 유리수로 다시 계산
+  - 반영한 내용: 이어지는 두 결정을 함께 바꿔야 얻는 이득의 사례와 조사 범위
 
-TT의 제한된 생성 실험은 `TT_GLOBAL_PREFLIGHT_20260930.md`, 정확한 행동 보증의 결과는 `EXACT_RESEARCH_SUMMARY_20261003.md`를 확인했습니다. 주요 결론은 [가치·탐색](value-and-planning.md), 공통 기준은 [평가 기준](evaluation.md)에 정리했습니다.
+주요 결론은 [가치·탐색](value-and-planning.md), 공통 기준은 [평가 기준](evaluation.md)에 정리했습니다.
 
 ## LYRA 연구와 후속 방향
 
 - **L1:** LYRA 연구 요약, `DESIGN.md`, `FINAL_REPORT_KO.md`
   - 반영한 내용: 반복 자기 개선이라는 목표, Actor에서 가치망으로의 전환, π₂₀ 성능
-- **L2:** `SWA_PROTOCOL.md`, `Q20_PROTOCOL.md`, `SIGNAL_PROTOCOL.md`, `RES_PROTOCOL.md`와 허브의 교차 요약
+- **L2:** `SWA_PROTOCOL.md`, `Q20_PROTOCOL.md`, `SIGNAL_PROTOCOL.md`, `RES_PROTOCOL.md`
   - 반영한 내용: 증류 오차에 관한 초기 해석, 교사 신호·새 상태 일반화·결정 churn
 - **L3:** `S2G_PROTOCOL.md`, `COST_PROTOCOL.md`, `DIST_PROTOCOL.md`
   - 반영한 내용: 추가 탐색의 이득과 비용, π₂₀ 배포 정책과의 차이
@@ -91,23 +92,23 @@ TT의 제한된 생성 실험은 `TT_GLOBAL_PREFLIGHT_20260930.md`, 정확한 �
 - **L11:** `SCALE_VI_PLAN.md`의 B15-FEAS·TREL·KAPPA-HEAD·PRESID-X 절, `scripts/trel.py`, `scripts/kappa_head.py`, `scripts/presid.py`, `results/{b15_feas,trel,kappa_head,presid}.json`
   - 반영한 내용: 교사와 M₄₀이 갈리는 결정의 값 차이, 교정 방향의 안정성, 학습한 상태와 새 게임 사이의 교정 차이
 
-LYRA의 학습 단계는 [포함된 재현 코드](../reproduction/README.ko.md#lyra-v1--v₂₀-신경망-가치-모델)와 대조했습니다. 후속 연구는 인용한 프로토콜에서 보고한 범위까지만 설명하며, 공개 문서에는 정체의 기제를 뒷받침하는 결과만 옮겼습니다.
+LYRA의 학습 단계는 [포함된 재현 코드](../reproduction/README.ko.md#lyra-v1--v₂₀-신경망-가치-모델)와 대조했습니다. 후속 연구는 인용한 기록이 보고한 범위까지만 설명합니다.
 
 ## 환경 연구
 
 - **E1:** [환경·클래스 인코딩](../lyra-v1/training/kernel/native/core.hpp), [전이·카드 표](../lyra-v1/training/kernel/native/tables.hpp), [FULL100 생성기](../vela-v4.2/full100/solve-hands-full100.cpp)
   - 반영한 내용: 상태·종료·비복원 덱 규칙과 손패·덱 조합 수
-- **E2:** 전체 상태 기호적 DP의 `PROOF.md`, `POTENTIAL_BOUND.json`, `INITIAL_STATE_SCOPE_CORRECTION_20261003.md`, `EXACT_RESEARCH_SUMMARY_20261003.md`
-  - 반영한 내용: 1,078행동 종료 상한, 도달 가능 상태와 필드 범위의 구분, 정확 계산 연구의 미해결 범위
+- **E2:** 전체 상태 기호적 DP의 `PROOF.md`, `POTENTIAL_BOUND.json`, `INITIAL_STATE_SCOPE_CORRECTION_20261003.md`, `EXACT_RESEARCH_SUMMARY_20261003.md`, `DUAL_BOUND_20261010.md`, 카드 묶음 상한 연구의 `REPORT.md`
+  - 반영한 내용: 1,078행동 종료 상한, 최적값 상한의 적용 범위, 도달 가능 상태와 필드 범위의 구분, 정확 계산 연구의 미해결 범위
 - **E3:** Clairvoyant ceiling probe의 `README.md`, `RESULTS.md`, `limited_preview_probe.js`와 아래 결과 JSON
   - 반영한 내용: 행동별 미래 난수 공개 범위, 제한 미리보기·전체 미래 공개 점수와 해석
 - **E4:** [VELA v1의 수학적 정의](../vela-v1/report-ko.md#3-문제의-수학적-정의), 일반굴리기 seed 연구의 `PROOF.md`, `DECK_DP.md`의 Bellman 잔차 분석
   - 반영한 내용: 최종 점수 목적함수, 합법 정책에서 시작하는 하한 반복, 고정 정책의 잔차 항등식
-- **E5:** 환경 구조 측정의 `README.md`(보드 전수 계산, v4.2 1만 판 드로우·재충전, 잠재량 감소량 2×2,000판), 손패×덱 랭크 연구의 `REPORT_KO.md`와 엇갈린 순서 TT 판정 `PROTOCOL.md`, 공통 허브 `ENV_STRUCTURE_20261026.md`
-  - 반영한 내용: 잠재량의 행동별 감소량, 보드 동치·굴림 분기, 재충전 빈도, 손패×덱 정확 표현의 크기
-- **E6:** 종반 정확 계산 연구(`l0_exact.cpp`, ENDGAME-1)의 상태별 결과, 정확 DP 최적화·근 행동 인증·FULL100 대 정확 DP 비교 연구의 `REPORT.md`와 결과 JSON, 병렬 정확 솔버(`xsolve.cpp`·`xsolve3.cpp`, 2026-11-07)의 상태별 결과, 공통 허브 `common/exact_oracle/README.md`
+- **E5:** 환경 구조 측정의 `README.md`(보드 전수 계산, v4.2 1만 판 드로우·재충전, 잠재량 감소량 2×2,000판), 손패×덱 랭크 연구의 `REPORT_KO.md`와 엇갈린 순서 TT 판정 `PROTOCOL.md`
+  - 반영한 내용: 잠재량의 행동별 감소량, 보드 동치·굴림 분기, 한 판의 평균 행동 수, 재충전 빈도, 손패×덱 정확 표현의 크기
+- **E6:** 종반 정확 계산 연구(`l0_exact.cpp`, ENDGAME-1)의 상태별 결과, 정확 DP 최적화·근 행동 인증·FULL100 대 정확 DP 비교 연구의 `REPORT.md`와 결과 JSON, 병렬 정확 솔버(`xsolve.cpp`·`xsolve3.cpp`, 2026-11-07)의 상태별 결과
   - 반영한 내용: 정확값 카탈로그의 Q\*·V\*·a\*, 탐색량·메모리·시간, 풀리지 않은 범위
 
 E3의 수치는 `limited_preview_1000ep_seed1000_h1_w4096.json`, `limited_preview_1000ep_seed1000_h2_h3_h4_w4096.json`, `limited_preview_1000ep_seed1000_h5_w4096.json`, `oracle_1000ep_seed1000_w64.json`의 집계와 대조했습니다. 이 결과 파일은 외부 보관 자료이며 저장소에는 포함하지 않습니다.
 
-과거 연구 대화 기록도 실험 범위와 해석이 바뀐 경위를 확인하는 데 참고했습니다. 대화에서만 제시된 수치를 새 검증 결과로 옮기지는 않았습니다. [환경과 계산량](environment.md)의 수치 근거는 위 코드·증명·저장된 실험 결과입니다.
+[환경과 계산량](environment.md)의 수치 근거는 위 코드·증명·저장된 실험 결과입니다.
