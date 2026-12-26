@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "vela-v5",
-  "name": "VELA v5",
-  "version": "v5-20261122",
+  "name": "VELA v5.1",
+  "version": "v5.1-20261226",
   "file": "vela-v5.bin.gz",
   "bytes": 70156799,
   "decodedBytes": 91641720,
@@ -22,20 +22,20 @@
     "41d4055e22aab6066977e3b0b54978cf5ef392cdfb78299327b1c9e186cb4212",
     "8ce6a0138906bec933acb3d5fd3cd4751029080d5c0731829eff3d1b16921415"
   ],
-  "referenceMeanScore": 1880.669,
-  "referenceGames": 20000,
+  "referenceMeanScore": 1881.022,
+  "referenceGames": 70000,
   "recommendedMemoryBytes": 1500000000,
   "scorePredictor": true,
   "runtime": {
     "module": {
       "file": "../../../src/policies/vela/vela-v5.mjs",
       "bytes": 23199,
-      "sha256": "2e60bc5c233513a23740d410107064d509c50f1c2b9aef3ee4c3f4b22d46d67b"
+      "sha256": "681783b261b954bd732b84eb562c71ecc92de7ca3d2ad4c62636e8000d816436"
     },
     "wasm": {
       "file": "../../../src/policies/vela/vela-v5.wasm",
-      "bytes": 230828,
-      "sha256": "c3d3c76d838d48cc722786d90df0c89cc0c65fa25aaf432d55952fc6f5394ea1"
+      "bytes": 242942,
+      "sha256": "c1b0a86d6e8ed5d898903825c5a98106bafabdcfd0c2307becc10ff6d271de22"
     }
   }
 }

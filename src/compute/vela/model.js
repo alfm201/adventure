@@ -1,10 +1,11 @@
 import { fetchJson } from "../../platform/requests.js";
 import { MODEL_ORIGIN, isHttpsOrigin, isLocalModelSource, modelPath } from "./source.js";
+// v5.1은 v5의 모델 파일을 그대로 쓰고 탐색만 바꿨다. 모델 파일의 경로와 배포 주소도 v5의 것이다.
 export const MODEL_ID = "vela-v5";
 // 화면과 worker 사이의 약속을 가리키는 식별자(../version.js). 모델이 바뀌면 함께 바뀐다.
-// 같은 모델에서 두 쪽이 주고받는 메시지의 형식을 바꾸면 뒤의 숫자를 올린다.
-export const WORKER_VERSION = `${MODEL_ID}:1`;
-export const MODEL_NAME = "VELA v5";
+// 같은 모델에서 실행 파일이나 두 쪽이 주고받는 메시지의 형식을 바꾸면 뒤의 숫자를 올린다.
+export const WORKER_VERSION = `${MODEL_ID}:2`;
+export const MODEL_NAME = "VELA v5.1";
 export const MODEL_URL = new URL(`../../../public/models/${MODEL_ID}/`, import.meta.url);
 export const MODEL_FILE_DIR = MODEL_ID;
 export const RELEASE_URL = 'https://github.com/alfm201/adventure/releases/tag/vela-v5';

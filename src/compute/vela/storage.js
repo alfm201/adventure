@@ -1,5 +1,6 @@
 import { modelKey, sameModel, validateManifest, fetchManifest, LOCAL_MODEL, MODEL_ID } from "./model.js";
 import { writeBytes } from "./files.js";
+import { runtimeFiles, saveRuntime } from "./runtime.js";
 import { versionMismatch } from "../version.js";
 
 const KEY = "adventure-vela-cache-consent-v2";
@@ -68,9 +69,6 @@ export async function hasCachedModel(manifest, includeStaged = false) {
 export async function writeJson(directory, name, value) {
   await writeBytes(directory, name, new TextEncoder().encode(JSON.stringify(value)));
 }
-// 이전 배포(v4.3)의 worker.js가 이 이름을 가져온다. 브라우저가 예전 worker.js를 보관한 채 이 파일만 새로 받으면
-// 이름이 없어 worker가 뜨지 못하므로, 하는 일 없이 이름만 남긴다. v5의 worker.js는 쓰지 않으니 다음 모델 전환 때 지운다.
-export async function selectCachedModel() {}
 // 캐시 폴더 이름은 modelKey, 곧 `${id}-${version}-${모델 해시}-${mjs 해시}-${wasm 해시}`이고
 // version은 배포 날짜(YYYYMMDD)로 끝난다. 폴더 이름에서 그 날짜를 읽는다.
 const releaseDate = (name) => /-(\d{8})-[0-9a-f]{16}-[0-9a-f]{16}-[0-9a-f]{16}$/.exec(name)?.[1] ?? null;
@@ -81,6 +79,24 @@ const releaseDate = (name) => /-(\d{8})-[0-9a-f]{16}-[0-9a-f]{16}-[0-9a-f]{16}$/
 export function isEarlierRelease(name, keep) {
   const date = releaseDate(name), current = releaseDate(keep);
   return !!date && !!current && date < current;
+}
+// 모델 파일이 같은 이전 배포의 저장본이 있으면 그 파일을 새 폴더로 옮기고 실행 파일만 새로 받는다.
+// 모델의 내용은 불러올 때 해시로 확인하고, 맞지 않으면 그때 다시 받는다.
+async function reuseEarlierModel(manifest) {
+  const root = await navigator.storage.getDirectory();
+  const cache = await root.getDirectoryHandle(CACHE_DIRECTORY, { create: true });
+  const keep = modelKey(manifest), modelHash = `-${manifest.sha256.slice(0, 16)}-`;
+  for await (const [name, directory] of cache.entries()) {
+    if (directory.kind !== "directory" || !name.includes(modelHash) || !isEarlierRelease(name, keep)) continue;
+    const file = await directory.getFileHandle("model.gz").catch(() => null);
+    if (!file || (await file.getFile()).size !== manifest.bytes) continue;
+    const { files } = await runtimeFiles(manifest);
+    const target = await modelDirectory(manifest, true);
+    await saveRuntime(target, files);
+    await file.move(target, "model.gz");
+    await writeJson(target, "complete.json", { manifest, savedAt: Date.now() });
+    return;
+  }
 }
 export async function pruneCachedModels(manifest, signal) {
   validateManifest(manifest);
@@ -101,8 +117,11 @@ export async function inspectModels(signal) {
   const latest = await fetchManifest(signal);
   if (signal?.aborted) throw new DOMException("Cancelled", "AbortError");
   if (latest.id !== MODEL_ID) throw versionMismatch();
-  try { await pruneCachedModels(latest, signal); }
-  catch (error) {
+  try {
+    // 옮기지 못하면 정리도 미룬다. 저장본이 남아 있어야 다음에 화면을 열 때 다시 옮겨 볼 수 있다.
+    if (cacheAllowed() && !await hasCachedModel(latest)) await reuseEarlierModel(latest);
+    await pruneCachedModels(latest, signal);
+  } catch (error) {
     if (signal?.aborted) throw error;
     console.error("Model cache cleanup failed", error);
   }

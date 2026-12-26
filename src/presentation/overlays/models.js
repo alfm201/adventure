@@ -12,10 +12,10 @@ import { downloadProgress } from "./download-progress.js";
 import { megabytes, memoryText, preparationConsent, preparationFailure, preparationProgress, preparationReady, preparationStage } from "./model-preparation.js";
 import { setLocalizedAttribute } from '../../localization/index.js';
 const transferLabel = localModel ? "파일 읽기" : "다운로드";
+const meanScoreText = model => modelComparison[model].meanScore.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const comparison = model => {
-  const { meanScore, relativeTime } = modelComparison[model];
-  const score = meanScore.toLocaleString("ko-KR", { maximumFractionDigits: model === "vela" ? 1 : 0 });
-  return `<span class="model-choice-metrics"><span>평균 기록 <b>약 ${score}점</b></span><span>추론 시간 <b>${relativeTime}</b></span></span>`;
+  const { relativeTime } = modelComparison[model];
+  return `<span class="model-choice-metrics"><span>평균 기록 <b>약 ${meanScoreText(model)}점</b></span><span>추론 시간 <b>${relativeTime}</b></span></span>`;
 };
 export function showModelSelection(coordinator, { initial = false, selectedModel, onFinish, parent = null } = {}) {
   if (!canOpenDialog(parent)) return;
@@ -85,10 +85,10 @@ export function showModelSelection(coordinator, { initial = false, selectedModel
     heading.textContent = "모델 선택";
     body.innerHTML = `<p class="model-intro">게임의 다음 선택을 도와줄 모델을 고르세요.</p>
       <div class="model-options" role="radiogroup" aria-label="모델">
-        <div class="model-option lyra-option"><label class="model-choice"><input type="radio" name="model" value="lyra"><span class="model-choice-copy"><strong class="model-choice-heading"><span class="model-name">LYRA <small>v2</small></span><span class="model-research-badge">연구용</span></strong><span>신경망 가치 추정으로 행동 비교</span><span class="model-choice-metrics"><span>연구 평가 <b>약 ${Math.round(modelComparison.lyra.meanScore).toLocaleString('ko-KR')}점</b></span><span>추론 시간 <b>${modelComparison.lyra.relativeTime}</b></span></span><small>GPU 또는 CPU · 사용량 선택 가능</small></span><span class="model-check" aria-hidden="true"></span></label>
+        <div class="model-option lyra-option"><label class="model-choice"><input type="radio" name="model" value="lyra"><span class="model-choice-copy"><strong class="model-choice-heading"><span class="model-name">LYRA <small>v2</small></span><span class="model-research-badge">연구용</span></strong><span>신경망 가치 추정으로 행동 비교</span><span class="model-choice-metrics"><span>연구 평가 <b>약 ${meanScoreText("lyra")}점</b></span><span>추론 시간 <b>${modelComparison.lyra.relativeTime}</b></span></span><small>GPU 또는 CPU · 사용량 선택 가능</small></span><span class="model-check" aria-hidden="true"></span></label>
 
         </div>
-        <div class="model-option"><label class="model-choice"><input type="radio" name="model" value="vela"><span class="model-choice-copy"><strong>VELA <small>v5</small></strong><span>가치 모델과 탐색으로 행동 비교</span>${comparison("vela")}<small class="vela-availability">사용 가능 여부 확인 중</small></span><span class="model-check" aria-hidden="true"></span></label><div class="model-support vela-support"></div></div>
+        <div class="model-option"><label class="model-choice"><input type="radio" name="model" value="vela"><span class="model-choice-copy"><strong>VELA <small>v5.1</small></strong><span>가치 모델과 탐색으로 행동 비교</span>${comparison("vela")}<small class="vela-availability">사용 가능 여부 확인 중</small></span><span class="model-check" aria-hidden="true"></span></label><div class="model-support vela-support"></div></div>
         <label class="model-choice"><input type="radio" name="model" value="x36"><span class="model-choice-copy"><strong>X36 <small>G3</small></strong><span>반복 시뮬레이션으로 행동 비교</span>${comparison("x36")}<small>GPU 또는 CPU · 사용량 선택 가능</small></span><span class="model-check" aria-hidden="true"></span></label>
       </div>
       <p class="model-comparison-note">참고값 · 모델별 평가 표본이 다름 · 기기·상태별 차이</p>
