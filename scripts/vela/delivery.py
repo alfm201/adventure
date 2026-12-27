@@ -31,7 +31,7 @@ def update_manifest():
     if hashlib.sha256(data).hexdigest() != MODEL_SHA:
         raise ValueError('The frozen VELA v5 model is required')
     chunk = 8388608
-    manifest = dict(schemaVersion=1, id=MODEL_ID, name='VELA v5.1', version='v5.1-20261226',
+    manifest = dict(schemaVersion=1, id=MODEL_ID, name='VELA v5.1', version='v5.1-20261227',
                     file=MODEL_FILENAME, bytes=packed.stat().st_size, decodedBytes=len(data),
                     sha256=hashlib.sha256(packed.read_bytes()).hexdigest(),
                     decodedSha256=hashlib.sha256(data).hexdigest(), chunkBytes=chunk,

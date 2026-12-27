@@ -545,6 +545,7 @@ struct Planner {
       float prob;
       State state;
       int rank;
+      int from;
       bool done;
     };
     limit = dep;
@@ -563,6 +564,9 @@ struct Planner {
         if (q[acts[k]] > q[a])
           a = acts[k];
     };
+    // Depth each action was last expanded to. An action that skipped a depth
+    // resumes from here, so its value does not lose the change in between.
+    int expanded[6] = {2, 2, 2, 2, 2, 2};
     try {
       for (int depth = 3; depth <= 6; depth++) {
         std::vector<Child> children;
@@ -579,7 +583,8 @@ struct Planner {
             continue;
           for (const auto &b : branches(s, j, m.hinge.codec, false))
             if (!b.s.terminal())
-              children.push_back({j, (float)b.prob, b.s, m.hinge.codec.hand(b.s), false});
+              children.push_back({j, (float)b.prob, b.s, m.hinge.codec.hand(b.s), expanded[j], false});
+          expanded[j] = depth;
         }
         for (size_t k = 0; k < children.size(); k++) {
           int sel = -1;
@@ -596,7 +601,7 @@ struct Planner {
           }
           slice.checkpoint();
           auto &b = children[sel];
-          float hi = deep(b.state, b.rank, depth - 1), lo = deep(b.state, b.rank, depth - 2);
+          float hi = deep(b.state, b.rank, depth - 1), lo = deep(b.state, b.rank, b.from - 1);
           q[b.action] += b.prob * (hi - lo);
           b.done = true;
           updateBest();

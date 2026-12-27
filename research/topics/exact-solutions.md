@@ -86,7 +86,7 @@ VELA v4.3 이후의 정책은 정확히 풀린 종반 상태의 99.8% 이상에�
 <tr><td nowrap>VELA v4.3 보통</td><td nowrap align="right">99.929%</td><td nowrap align="right">19</td><td nowrap align="right">0.00096</td><td nowrap align="right">4.12</td></tr>
 <tr><td nowrap>VELA v4.3 높음·최고</td><td nowrap align="right">99.948%</td><td nowrap align="right">14</td><td nowrap align="right">0.00086</td><td nowrap align="right">4.12</td></tr>
 <tr><td nowrap>VELA v5</td><td nowrap align="right">99.948%</td><td nowrap align="right">14</td><td nowrap align="right">0.00077</td><td nowrap align="right">4.12</td></tr>
-<tr><td nowrap>VELA v5.1</td><td nowrap align="right">99.862%</td><td nowrap align="right">37</td><td nowrap align="right">0.00090</td><td nowrap align="right">4.12</td></tr>
+<tr><td nowrap>VELA v5.1</td><td nowrap align="right">99.866%</td><td nowrap align="right">36</td><td nowrap align="right">0.00083</td><td nowrap align="right">4.12</td></tr>
 <tr><td nowrap>LYRA v1 (π₂₀)</td><td nowrap align="right">97.172%</td><td nowrap align="right">760</td><td nowrap align="right">0.03378</td><td nowrap align="right">24.95</td></tr>
 <tr><td nowrap>LYRA v2 (M₄₀)</td><td nowrap align="right">98.005%</td><td nowrap align="right">536</td><td nowrap align="right">0.01922</td><td nowrap align="right">26.53</td></tr>
 </tbody>
@@ -98,7 +98,7 @@ VELA v4.3 이후의 정책은 정확히 풀린 종반 상태의 99.8% 이상에�
 - **regret:** V\* − 고른 행동의 Q\*
 - **표본:** 정확히 풀린 r ≤ 2 방문 상태. 전체 실력 순위가 아님
 - **제외:** `*-derived` 346개(VELA v5가 틀린 상태만 모은 세트)
-- **v5.1과 v5:** 나은 상태 0개, 못한 상태 23개(손해 최대 0.54점)
+- **v5.1과 v5:** 나은 상태 1개, 못한 상태 23개(손해 최대 0.54점)
 
 #### 가치망의 행동별 오차
 

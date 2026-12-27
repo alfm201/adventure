@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "vela-v5",
   "name": "VELA v5.1",
-  "version": "v5.1-20261226",
+  "version": "v5.1-20261227",
   "file": "vela-v5.bin.gz",
   "bytes": 70156799,
   "decodedBytes": 91641720,
@@ -34,8 +34,8 @@
     },
     "wasm": {
       "file": "../../../src/policies/vela/vela-v5.wasm",
-      "bytes": 242942,
-      "sha256": "c1b0a86d6e8ed5d898903825c5a98106bafabdcfd0c2307becc10ff6d271de22"
+      "bytes": 243017,
+      "sha256": "206ebde64cb951e74a8cc59b63a6f4cfd56f195a7c5b5a9b7a36c3b9701ab51a"
     }
   }
 }
