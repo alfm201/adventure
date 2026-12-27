@@ -110,6 +110,8 @@ LYRA의 학습 단계는 [포함된 재현 코드](../reproduction/README.ko.md#
   - 반영한 내용: 잠재량의 행동별 감소량, 보드 동치·굴림 분기, 한 판의 평균 행동 수, 재충전 빈도, 손패×덱 정확 표현의 크기
 - **E6:** 종반 정확 계산 연구(`l0_exact.cpp`, ENDGAME-1)의 상태별 결과, 정확 DP 최적화·근 행동 인증·FULL100 대 정확 DP 비교 연구의 `REPORT.md`와 결과 JSON, 병렬 정확 솔버(`xsolve.cpp`·`xsolve3.cpp`, 2026-11-07)의 상태별 결과, VELA v5 종반 진단 연구 세 건의 정확값(`exact-train`·`exact-probe`, `consecutive`, `value_trigger`)과 이를 memo 솔버로 다시 푼 결과(2026-12-27)
   - 반영한 내용: 정확값 카탈로그의 Q\*·V\*·a\*, 탐색량·메모리·시간, 풀리지 않은 범위
+- **E7:** 정책별 정확값 카탈로그 채점(2026-12-27)의 상태별 선택과 집계
+  - 반영한 내용: X36 G3의 시뮬레이션 추천과 직접 정책, VELA v4–v5.1, LYRA v1·v2의 종반 일치율과 regret
 
 E3의 수치는 `limited_preview_1000ep_seed1000_h1_w4096.json`, `limited_preview_1000ep_seed1000_h2_h3_h4_w4096.json`, `limited_preview_1000ep_seed1000_h5_w4096.json`, `oracle_1000ep_seed1000_w64.json`의 집계와 대조했습니다. 이 결과 파일은 외부 보관 자료이며 저장소에는 포함하지 않습니다.
 

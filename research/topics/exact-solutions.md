@@ -71,7 +71,38 @@
 
 ### 정확한 값으로 본 정책의 종반 결정
 
-위 표의 `pi20`·`v42` 세트 가운데 memo 솔버로 푼 2,040개 상태에서 가치망 정책의 선택을 Q\*와 비교했습니다. [출처 L5](sources.md#lyra-연구와-후속-방향)
+VELA v4.3 이후의 정책은 정확히 풀린 종반 상태의 99.8% 이상에서 최적 행동을 골랐습니다. 아래는 방문 상태 26,873개에서 각 정책이 고른 행동을 Q\*로 채점한 결과입니다. [출처 E7](sources.md#환경-연구)
+
+<table>
+<thead>
+<tr><th nowrap>정책</th><th nowrap align="right">일치율</th><th nowrap align="right">틀린 상태</th><th nowrap align="right">평균 regret</th><th nowrap align="right">최대 regret</th></tr>
+</thead>
+<tbody>
+<tr><td nowrap>X36 (직접)</td><td nowrap align="right">77.360%</td><td nowrap align="right">6,084</td><td nowrap align="right">1.68020</td><td nowrap align="right">88.40</td></tr>
+<tr><td nowrap>X36 (시뮬레이션)</td><td nowrap align="right">96.960%</td><td nowrap align="right">817</td><td nowrap align="right">0.12313</td><td nowrap align="right">41.31</td></tr>
+<tr><td nowrap>VELA v4</td><td nowrap align="right">99.434%</td><td nowrap align="right">152</td><td nowrap align="right">0.00759</td><td nowrap align="right">16.30</td></tr>
+<tr><td nowrap>VELA v4.1</td><td nowrap align="right">99.431%</td><td nowrap align="right">153</td><td nowrap align="right">0.00800</td><td nowrap align="right">16.30</td></tr>
+<tr><td nowrap>VELA v4.2</td><td nowrap align="right">99.312%</td><td nowrap align="right">185</td><td nowrap align="right">0.00859</td><td nowrap align="right">14.76</td></tr>
+<tr><td nowrap>VELA v4.3 보통</td><td nowrap align="right">99.929%</td><td nowrap align="right">19</td><td nowrap align="right">0.00096</td><td nowrap align="right">4.12</td></tr>
+<tr><td nowrap>VELA v4.3 높음·최고</td><td nowrap align="right">99.948%</td><td nowrap align="right">14</td><td nowrap align="right">0.00086</td><td nowrap align="right">4.12</td></tr>
+<tr><td nowrap>VELA v5</td><td nowrap align="right">99.948%</td><td nowrap align="right">14</td><td nowrap align="right">0.00077</td><td nowrap align="right">4.12</td></tr>
+<tr><td nowrap>VELA v5.1</td><td nowrap align="right">99.862%</td><td nowrap align="right">37</td><td nowrap align="right">0.00090</td><td nowrap align="right">4.12</td></tr>
+<tr><td nowrap>LYRA v1 (π₂₀)</td><td nowrap align="right">97.172%</td><td nowrap align="right">760</td><td nowrap align="right">0.03378</td><td nowrap align="right">24.95</td></tr>
+<tr><td nowrap>LYRA v2 (M₄₀)</td><td nowrap align="right">98.005%</td><td nowrap align="right">536</td><td nowrap align="right">0.01922</td><td nowrap align="right">26.53</td></tr>
+</tbody>
+</table>
+
+- **X36:** 둘 다 G3 정책
+  - `직접`: 모의 플레이 없이 바로 선택
+  - `시뮬레이션`: 서비스 추천(GPU·보통 설정). 행동별 모의 플레이 평균 비교
+- **regret:** V\* − 고른 행동의 Q\*
+- **표본:** 정확히 풀린 r ≤ 2 방문 상태. 전체 실력 순위가 아님
+- **제외:** `*-derived` 346개(VELA v5가 틀린 상태만 모은 세트)
+- **v5.1과 v5:** 나은 상태 0개, 못한 상태 23개(손해 최대 0.54점)
+
+#### 가치망의 행동별 오차
+
+`pi20`·`v42` 세트 가운데 memo 솔버로 푼 2,040개 상태에서 가치망 정책의 선택을 Q\*와 비교했습니다. [출처 L5](sources.md#lyra-연구와-후속-방향)
 
 <table>
 <thead>
