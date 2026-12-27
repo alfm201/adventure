@@ -60,7 +60,32 @@ v5와 v5.1을 새 시드 2,000쌍씩 두 방식으로 두어 보니, 분리한 �
 
 게임 중 각 결정 뒤의 운을 측정해 점수에서 뺍니다. 운은 고정된 가치 함수와 정확한 전이 기대값으로 계산하므로, 어떤 가치 함수를 써도 보정 항의 평균은 0이고 추정이 치우치지 않습니다. 가치 함수가 정책의 실제 가치에 가까울수록 오차가 더 줄어듭니다.
 
-LYRA의 10K쌍 봉인 평가에서는 평가 대상 가치망과 Hinge 가치표를 함께 썼습니다. 차이의 게임당 표준편차가 원점수 약 195점에서 약 18.6점으로 줄어, 같은 정밀도에 필요한 게임 수가 약 1/110이 됐습니다. 계수는 개발 평가에서 정해 고정했습니다. [출처 L4](sources.md#lyra-연구와-후속-방향)
+특히 1-step 값이나 정책의 가치망(기본 보정) 대신 더 깊이 탐색한 값으로 운을 재면, 추가 시간을 포함해도 같은 정밀도에 드는 총비용이 약 28~39% 줄어듭니다.
+
+<table>
+<thead>
+<tr><th nowrap>평가</th><th nowrap align="right">게임당 표준편차</th><th nowrap align="right">원점수 대비 표본 효율</th><th nowrap align="right">게임당 시간</th><th nowrap align="right">총비용 [95% CI]</th></tr>
+</thead>
+<tbody>
+<tr><td nowrap>VELA v5.1</td><td nowrap align="right">13.9 → 11.8</td><td nowrap align="right">206배 → 286배</td><td nowrap align="right">1.00배</td><td nowrap align="right">0.72배 [0.70, 0.75]</td></tr>
+<tr><td nowrap>v5.1과 v5의 차이</td><td nowrap align="right">12.7 → 9.0</td><td nowrap align="right">161배 → 324배</td><td nowrap align="right">1.22배</td><td nowrap align="right">0.61배 [0.57, 0.64]</td></tr>
+<tr><td nowrap>LYRA v2</td><td nowrap align="right">13.3 → 10.2</td><td nowrap align="right">243배 → 412배</td><td nowrap align="right">1.05배</td><td nowrap align="right">0.62배 [0.57, 0.67]</td></tr>
+</tbody>
+</table>
+
+- **화살표:** 기본 보정에서 깊은 값을 쓴 보정으로의 변화
+- **표본 효율:** 같은 정밀도를 원점수로 얻으려면 필요한 게임 수의 배수
+- **게임당 시간·총비용:** 기본 보정을 1로 둔 비율. 총비용은 필요한 게임 수에 게임당 시간을 곱한 값
+
+깊은 값을 얻는 방법은 평가마다 다릅니다. [출처 V9](sources.md#vela)
+
+- **VELA v5.1 (5,000판):** 행동을 고를 때 이미 계산한 값을 재사용
+- **v5.1과 v5의 차이 (5,000쌍):** 재사용에 더해, 탐색이 계산하지 않은 결과를 2-step 값으로 채움
+- **LYRA v2 (2,000판):** 저장된 게임을 VELA v5의 2-step 값으로 보정. 시간은 GPU 게임 시간과 CPU 10스레드 보정 시간의 합
+
+LYRA에 VELA의 값을 쓸 수 있는 것은 보정 항의 평균이 어떤 가치에서든 0이기 때문이며, 깊은 탐색을 하지 않는 정책도 저장된 게임만 있으면 같은 방법으로 더 정밀하게 평가할 수 있습니다.
+
+연구 문서의 대표 기록은 깊은 값을 쓰기 전에 잰 값입니다. 예를 들어 LYRA의 10K쌍 봉인 평가는 평가 대상 가치망과 Hinge 가치표를 섞어 보정했고, 점수 차이의 표본 효율은 약 110배였습니다. [출처 L4](sources.md#lyra-연구와-후속-방향)
 
 ### 선택과 확인의 분리
 
