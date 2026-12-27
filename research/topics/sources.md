@@ -108,7 +108,7 @@ LYRA의 학습 단계는 [포함된 재현 코드](../reproduction/README.ko.md#
   - 반영한 내용: 최종 점수 목적함수, 합법 정책에서 시작하는 하한 반복, 고정 정책의 잔차 항등식
 - **E5:** 환경 구조 측정의 `README.md`(보드 전수 계산, v4.2 1만 판 드로우·재충전, 잠재량 감소량 2×2,000판), 손패×덱 랭크 연구의 `REPORT_KO.md`와 엇갈린 순서 TT 판정 `PROTOCOL.md`
   - 반영한 내용: 잠재량의 행동별 감소량, 보드 동치·굴림 분기, 한 판의 평균 행동 수, 재충전 빈도, 손패×덱 정확 표현의 크기
-- **E6:** 종반 정확 계산 연구(`l0_exact.cpp`, ENDGAME-1)의 상태별 결과, 정확 DP 최적화·근 행동 인증·FULL100 대 정확 DP 비교 연구의 `REPORT.md`와 결과 JSON, 병렬 정확 솔버(`xsolve.cpp`·`xsolve3.cpp`, 2026-11-07)의 상태별 결과
+- **E6:** 종반 정확 계산 연구(`l0_exact.cpp`, ENDGAME-1)의 상태별 결과, 정확 DP 최적화·근 행동 인증·FULL100 대 정확 DP 비교 연구의 `REPORT.md`와 결과 JSON, 병렬 정확 솔버(`xsolve.cpp`·`xsolve3.cpp`, 2026-11-07)의 상태별 결과, VELA v5 종반 진단 연구 세 건의 정확값(`exact-train`·`exact-probe`, `consecutive`, `value_trigger`)과 이를 memo 솔버로 다시 푼 결과(2026-12-27)
   - 반영한 내용: 정확값 카탈로그의 Q\*·V\*·a\*, 탐색량·메모리·시간, 풀리지 않은 범위
 
 E3의 수치는 `limited_preview_1000ep_seed1000_h1_w4096.json`, `limited_preview_1000ep_seed1000_h2_h3_h4_w4096.json`, `limited_preview_1000ep_seed1000_h5_w4096.json`, `oracle_1000ep_seed1000_w64.json`의 집계와 대조했습니다. 이 결과 파일은 외부 보관 자료이며 저장소에는 포함하지 않습니다.

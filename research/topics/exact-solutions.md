@@ -19,36 +19,55 @@
 - **카드 표기:** `+k`·`−k`는 이동카드, `×k`는 배수카드, `S`는 스테이지카드입니다. 행동 `roll`은 일반 굴림입니다.
 - **전체 덱(30장):** +1 +2 +3 +4 +4 +5 +5 +6 +6 +7 +7 +8 +8 +9 +9 +10 +10 +11 +12 −1 −2 −3 ×2 ×3 ×5 ×7 ×8 ×10 S S
 - **배수 6장 덱:** ×2 ×3 ×5 ×7 ×8 ×10. 배수카드만 남은 특수 덱이며, 재충전은 실제 규칙대로 30장 전체로 이루어집니다.
-- **정밀도:** double입니다. 독립 대조에서 V 차이는 1e-12 수준이었습니다.
+- **상태 유형:** `방문`은 실제 게임이 지나간 상태입니다. `파생`은 방문 상태에서 다른 행동·주사위·카드가 나왔다면 도달했을 상태입니다.
+- **정밀도:** double입니다. 독립 대조에서 V 차이는 1e-12 수준이었고, 9개 상태는 유리수로도 계산해 저장한 소수 6자리까지 같음을 확인했습니다.
 - **탐색량:** 솔버마다 정의가 다릅니다(확장 노드, work, 그래프 상태 수). 서로 다른 솔버의 숫자는 비교하지 않습니다. 메모리는 프로세스 최대 작업 집합입니다.
 
 ## Q\*: 모든 행동의 정확한 값
 
-### 실제 방문 종반 상태
+### 종반 상태
 
-π₂₀·v4.2의 자가 대국과 M₄₀의 봉인 평가에서 방문한 r ≤ 2 상태 가운데 정확히 푼 4,364개입니다. 대부분은 상태당 노드 상한 500만 안에서 풀었고, 이 상한에서 풀리지 않은 r2 상태 일부는 병렬 솔버로 풀었습니다. 데이터는 [exact-endgame-qstar.csv](../data/exact-endgame-qstar.csv)에 있고, 상태 × 행동마다 1행입니다.
+끝까지 푼 r ≤ 2 상태 27,219개의 모든 행동값을 [exact-endgame-qstar.csv](../data/exact-endgame-qstar.csv)에 상태마다 1행으로 정리했습니다.
 
 <table>
 <thead>
-<tr><th nowrap>세트</th><th nowrap align="right">상태</th><th nowrap>r 분포</th><th nowrap>상태당 노드 (memo)<br>중앙값 / p99 / 최대</th><th nowrap align="right">상태당 최대 시간<br>memo / 병렬</th></tr>
+<tr><th nowrap>세트</th><th nowrap>정책</th><th nowrap>상태 유형</th><th nowrap align="right">상태</th><th nowrap>r 분포</th><th nowrap>상태당 노드 (memo)<br>중앙값 / p99 / 최대</th><th nowrap align="right">상태당 최대 시간<br>memo / 병렬</th></tr>
 </thead>
 <tbody>
-<tr><td nowrap><code>pi20</code></td><td nowrap align="right">1,158</td><td nowrap>r0 38 · r1 902 · r2 218</td><td nowrap>7,608 / 417만 / 491만</td><td nowrap align="right">48.2초 / 4,236초</td></tr>
-<tr><td nowrap><code>m40</code></td><td nowrap align="right">2,308</td><td nowrap>r0 59 · r1 1,795 · r2 454</td><td nowrap>5,416 / 420만 / 499만</td><td nowrap align="right">153.9초 / 5,627초</td></tr>
-<tr><td nowrap><code>v42</code></td><td nowrap align="right">898</td><td nowrap>r0 124 · r1 730 · r2 44</td><td nowrap>565 / 417만 / 487만</td><td nowrap align="right">16.7초 / −</td></tr>
+<tr><td nowrap><code>pi20</code></td><td nowrap>LYRA π₂₀</td><td nowrap>방문</td><td nowrap align="right">1,158</td><td nowrap>r0 38 · r1 902 · r2 218</td><td nowrap>7,535 / 417만 / 491만</td><td nowrap align="right">48.2초 / 4,236초</td></tr>
+<tr><td nowrap><code>m40</code></td><td nowrap>LYRA M₄₀</td><td nowrap>방문</td><td nowrap align="right">2,308</td><td nowrap>r0 59 · r1 1,795 · r2 454</td><td nowrap>5,382 / 419만 / 499만</td><td nowrap align="right">153.9초 / 5,627초</td></tr>
+<tr><td nowrap><code>v42</code></td><td nowrap>VELA v4.2</td><td nowrap>방문</td><td nowrap align="right">898</td><td nowrap>r0 124 · r1 730 · r2 44</td><td nowrap>542 / 405만 / 487만</td><td nowrap align="right">16.7초 / −</td></tr>
+<tr><td nowrap><code>m40-last</code></td><td nowrap>LYRA M₄₀</td><td nowrap>방문</td><td nowrap align="right">8,968</td><td nowrap>r0 609 · r1 8,359</td><td nowrap>170 / 7,767 / 27,626</td><td nowrap align="right">0.03초 / −</td></tr>
+<tr><td nowrap><code>m60</code></td><td nowrap>LYRA M₆₀</td><td nowrap>방문</td><td nowrap align="right">10,159</td><td nowrap>r0 652 · r1 9,507</td><td nowrap>176 / 9,127 / 29,554</td><td nowrap align="right">0.03초 / −</td></tr>
+<tr><td nowrap><code>v5</code></td><td nowrap>VELA v5</td><td nowrap>방문</td><td nowrap align="right">230</td><td nowrap>r0 10 · r1 220</td><td nowrap>393 / 23,924 / 26,787</td><td nowrap align="right">0.03초 / −</td></tr>
+<tr><td nowrap><code>v5-2step</code></td><td nowrap>VELA v5<br>(2수 탐색만)</td><td nowrap>방문</td><td nowrap align="right">3,152</td><td nowrap>r0 208 · r1 2,944</td><td nowrap>152 / 41,440 / 49,617</td><td nowrap align="right">0.07초 / −</td></tr>
+<tr><td nowrap><code>m40-derived</code></td><td nowrap>LYRA M₄₀</td><td nowrap>파생</td><td nowrap align="right">151</td><td nowrap>r0 151</td><td nowrap>296 / 12,889 / 17,505</td><td nowrap align="right">0.01초 / −</td></tr>
+<tr><td nowrap><code>m60-derived</code></td><td nowrap>LYRA M₆₀</td><td nowrap>파생</td><td nowrap align="right">194</td><td nowrap>r0 194</td><td nowrap>181 / 16,969 / 25,774</td><td nowrap align="right">0.02초 / −</td></tr>
+<tr><td nowrap><code>v5-derived</code></td><td nowrap>VELA v5</td><td nowrap>파생</td><td nowrap align="right">1</td><td nowrap>r0 1</td><td nowrap>34</td><td nowrap align="right">0.01초 미만 / −</td></tr>
 </tbody>
 </table>
 
-- **계산 조건:** memo 솔버는 8스레드(`m40`은 6–11스레드), 스레드당 memo 최대 400만 항목으로 풀었고, 메모리는 상태별로 기록하지 않았습니다. 병렬 솔버는 상태 하나에 54스레드, 메모리 예산 1,380 GB를 썼고, 저장 상태는 상태당 중앙값 6,314만·최대 278.6억 개, 실제 최대 메모리는 기록한 18개 상태에서 9.7–1,180 GB였습니다.
-- **선택 편향:** 풀린 상태만 포함했습니다. 풀림 비율은 π₂₀ 세트 r0 100%, r1 88%, r2 23%, M₄₀ 세트 r0 100%, r1 89%, r2 24%라서 어려운 r2 상태가 많이 빠졌습니다. 병렬 솔버로 추가한 r2 52개도 손패·덱이 작은 상태부터, 이후 b=0 상태를 무작위 순서로 일부만 푼 결과입니다. 이 표는 실제 방문 분포의 대표 표본이 아닙니다.
-- **노드 수:** memo 솔버의 노드는 스레드 안에서 memo를 공유한 상태로 센 값이라, 같은 상태를 단독으로 풀 때보다 작게 나왔을 수 있습니다. 병렬 솔버의 `nodes`는 저장 상태 수이므로 두 솔버의 값은 비교하지 않습니다.
+- **정책:** 방문 상태는 그 게임을 둔 정책, 파생 상태는 출발점이 된 상태를 방문한 정책입니다.
+- **선별 기준:**
+  - `pi20`·`m40`·`v42`: r ≤ 2인 방문 상태에서 뽑았습니다.
+  - `m40-last`·`m60`·`v5`: 손패가 있고 유료 주사위 하나 또는 마지막 보너스 굴림 하나만 남은 방문 상태입니다. `m40-last`는 `m40`과 같은 게임에서 나왔으며 겹치는 상태는 뺐습니다.
+  - `v5-2step`: 손패가 남은 마지막 결정을 게임당 하나씩 뽑았습니다.
+  - `*-derived`: 파생 상태 약 5만 개 가운데 **VELA v5의 첫 행동이 최적이 아닌 것만** 골랐습니다. 정확도나 평균 regret 계산에는 쓸 수 없습니다.
+- **계산 조건:** 노드 상한 500만의 memo 솔버로 풀고, 풀리지 않은 r2 상태 일부는 병렬 솔버로 풀었습니다.
+  - memo 솔버: 스레드 하나가 상태 하나를 풉니다. `pi20`·`m40`·`v42`에서는 스레드당 memo를 최대 400만 항목까지 썼습니다. 메모리는 기록하지 않았습니다.
+  - 병렬 솔버: 상태 하나에 54스레드, 메모리 예산 1,380 GB를 썼습니다. 저장 상태는 중앙값 6,314만·최대 278.6억 개, 실제 최대 메모리는 기록한 18개 상태에서 9.7–1,180 GB였습니다.
+- **선택 편향:** 풀린 상태만 포함해 실제 방문 분포의 대표 표본이 아닙니다. 어려운 r2 상태와 손패가 많은 상태가 특히 많이 빠졌습니다.
+  - `pi20`: r0 100%, r1 88%, r2 23%가 풀렸습니다. `m40`은 r0 100%, r1 89%, r2 24%입니다.
+  - `m60`: 전체 55%가 풀렸고, 손패 1장 74%에서 5장 2%까지 낮아집니다. `m40-last`는 54%, `v5`는 73%, `v5-2step`은 93%입니다.
+  - 병렬 솔버로 추가한 r2 52개도 손패·덱이 작은 상태부터, 이후 b=0 상태를 무작위 순서로 일부만 푼 결과입니다.
+- **노드 수:** `pi20`·`m40`·`v42`는 스레드 안에서 memo를 공유한 상태로 센 값이라, 같은 상태를 단독으로 풀 때보다 작게 나왔을 수 있습니다. 나머지 세트는 상태마다 memo를 비우고 셌습니다. 병렬 솔버의 `nodes`는 저장 상태 수이므로 두 솔버의 값은 비교하지 않습니다.
 - **열:** CSV에서는 카드 기호를 ASCII로 씁니다(`x2`, `-1`).
-  - `set`, `state_id`: 상태를 식별합니다.
-  - `p`, `r`, `b`, `hand`: 위 표기와 같습니다.
-  - `deck_size`, `deck_missing`, `deck_mask`: 남은 덱의 장수, 전체 덱에서 빠진 카드, 물리 카드 비트입니다. 비트 i는 물리 카드 i+1입니다.
-  - `action`, `q_star`, `is_opt`: 행동, 그 Q\*, 최적 여부입니다. 동률은 모두 1입니다.
-  - `v_star`, `nodes`, `sec`: 상태의 V\*와, 그 값을 계산한 노드 수와 시간입니다.
-  - `solver`: 값을 계산한 솔버입니다. `memo`는 노드 상한 500만의 memo 솔버, `parallel`은 병렬 솔버입니다.
+  - `set`, `state_id`: 두 열을 합쳐 상태를 식별합니다.
+  - `p`, `r`, `b`, `hand`: 위 표기와 같습니다. 손패는 슬롯 순서입니다.
+  - `deck_mask`: 남은 덱의 물리 카드 비트입니다. 비트 i는 위 전체 덱의 i+1번째 카드입니다.
+  - `q_roll`, `q_h1`–`q_h5`: 일반 굴림과 손패 1–5번째 카드의 Q\*입니다. 없는 자리는 비어 있습니다. V\*는 이 가운데 최댓값이고, 그 값을 갖는 행동이 모두 최적입니다.
+  - `nodes`, `sec`: 계산에 쓴 노드 수와 시간(초)입니다.
+  - `solver`: `memo`는 노드 상한 500만의 memo 솔버, `parallel`은 병렬 솔버입니다.
 
 ### 정확한 값으로 본 정책의 종반 결정
 
